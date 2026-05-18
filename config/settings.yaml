@@ -1,0 +1,56 @@
+# ============================================================
+# Intelligent Fire Detection & Automated Suppression System
+# Configuration File
+# ============================================================
+
+camera:
+  device_id: 0
+  frame_width: 640
+  frame_height: 480
+  fps: 30
+
+model:
+  path: "models/best.pt"
+  confidence_threshold: 0.65
+  fire_class_id: 0
+
+serial:
+  port: "/dev/ttyUSB0"
+  baud_rate: 115200
+  timeout: 1.0
+  watchdog_ms: 2000
+
+scanning:
+  pan_step_degrees: 2.0
+  tilt_zones: [30, 60, 90, 120]
+  scan_speed: 2
+  step_delay_ms: 50
+
+pid:
+  pan:
+    kp: 0.15
+    ki: 0.01
+    kd: 0.05
+    max_integral: 50.0
+  tilt:
+    kp: 0.12
+    ki: 0.008
+    kd: 0.04
+    max_integral: 40.0
+
+tracking:
+  centering_threshold: 15.0   # pixels from center
+  consecutive_frames_required: 5
+  lost_frames_threshold: 10
+
+suppression:
+  burst_duration_ms: 500
+  cooldown_duration_ms: 1500
+  max_consecutive_bursts: 10
+  max_total_water_ms: 30000
+
+servos:
+  pan_min: 0
+  pan_max: 360
+  tilt_min: 0
+  tilt_max: 180

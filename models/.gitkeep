@@ -1,0 +1,2 @@
+# Place YOLOv8 trained model (best.pt) in this directory.
+# DO NOT commit the .pt file to version control.
